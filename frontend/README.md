@@ -1,24 +1,44 @@
-# Smart Traffic Signal Optimizer
+# Smart Traffic Signal Optimizer — Frontend
 
-React + Vite frontend for allocating traffic-signal green time. The Spring Boot backend is authoritative for allocations and validation; this client submits traffic counts and displays the response.
+React and Vite-based frontend for visualizing traffic signal optimization using a Fractional Knapsack-based backend.
 
-## Allocation model
+## Features
 
-The backend uses constrained proportional allocation, not classical Fractional Knapsack. For each direction, it first computes `availableGreenTime × directionTraffic / totalTraffic`. If every share meets `minimumGreenTime`, those shares are returned unchanged. Otherwise, below-minimum directions are fixed at the minimum and the remaining time is redistributed proportionally among unfixed directions, repeating until all minimums are met. If all traffic is zero, available time is divided equally among directions. The proportional active-set rule does not select independent divisible items by value-to-weight ratio, so the project does not claim to implement standard Fractional Knapsack.
+- Interactive four-direction traffic intersection
+- Traffic density input
+- Green signal timing configuration
+- Optimization result visualization
+- Backend REST API integration
+- Error handling and input feedback
 
-## Run locally
+## Run Locally
 
-Requires Node.js and npm. From this directory:
-
-```sh
+```bash
 npm install
+```
+
+Create a `.env` file with:
+
+```env
+VITE_API_BASE_URL=http://localhost:1000
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-Vite runs on `http://localhost:1001`. The local `.env` sets `VITE_API_BASE_URL=http://localhost:1000`; the API request is sent to `POST /api/optimize`.
+The application runs at http://localhost:1001.
 
-Start the Spring Boot backend from `../../traffic-signal-optimizer-backend/traffic-signal-optimizer` using its documented Maven command. The backend allows the local frontend origin by default.
+Ensure that the Spring Boot backend is running on port 1000.
 
-## API configuration
+## Deployment
 
-Set `VITE_API_BASE_URL` to the backend origin, without `/api/optimize`, before building. Vite embeds this value at build time. For same-origin hosting, leave it unset and requests use the current origin. `.env.example` documents local configuration; `.env.production.example` is a deployment example. Configure the backend's `CORS_ALLOWED_ORIGIN` to the deployed frontend origin.
+The frontend is deployed using Vercel.
+
+Configure `VITE_API_BASE_URL` with the deployed backend origin before building the application.
+
+## Documentation
+
+Refer to the [main project README](../README.md) for project architecture, algorithm details, and licensing information.
